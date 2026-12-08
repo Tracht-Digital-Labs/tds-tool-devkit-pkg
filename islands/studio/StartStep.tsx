@@ -353,7 +353,7 @@ function UrlPanel({ t, lang, onLoaded }: { t: Strings; lang: Lang; onLoaded: (p:
                       <td>
                         <span className="inline-flex items-center gap-2">
                           {/^#[0-9a-f]{3,8}$/i.test(e.value) && <span aria-hidden="true" className="inline-block h-4 w-4 rounded-full" style={{ background: e.value }} />}
-                          <span className={e.confidence === "none" ? "opacity-60" : ""}>{e.value}</span>
+                          <span className={e.confidence === "none" ? "opacity-70" : ""}>{e.value}</span>
                         </span>
                       </td>
                       <td>

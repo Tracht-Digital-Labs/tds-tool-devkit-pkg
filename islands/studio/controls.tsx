@@ -15,7 +15,7 @@ export function Field({ label, tech, children, aside }: { label: string; tech?: 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="opacity-80">
           {label}
-          {tech && <code className="ml-2 text-xs opacity-60">{tech}</code>}
+          {tech && <code className="ml-2 text-xs opacity-70">{tech}</code>}
         </span>
         {aside}
       </div>

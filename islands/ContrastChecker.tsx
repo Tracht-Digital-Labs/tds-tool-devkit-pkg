@@ -146,7 +146,7 @@ export default function ContrastChecker({ lang = "de" }: Props) {
               <Badge label={t.aaaNormal} pass={r >= 7} t={t} />
               <Badge label={t.aaaLarge} pass={r >= 4.5} t={t} />
             </div>
-            <p className="text-xs opacity-60">{t.legend}</p>
+            <p className="text-xs opacity-70">{t.legend}</p>
           </div>
         )}
       </div>
