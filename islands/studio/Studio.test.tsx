@@ -43,6 +43,14 @@ afterEach(() => {
 });
 
 describe("Designsystem-Studio", () => {
+  it("moves focus to the new step's heading on a step change, but not on load", async () => {
+    mockFetch({ "/tds-runtime.json": { body: { apiBase: "https://api.example" } }, "/tools/studio/access": { body: guest } });
+    render(<Studio lang="de" />);
+    expect(document.activeElement).toBe(document.body);
+    startDesigning();
+    expect(document.activeElement).toBe(screen.getByRole("heading", { name: "Ausgangskomponente gestalten" }));
+  });
+
   it("lets a guest design a button and generate the system, without storing anything", async () => {
     mockFetch({ "/tds-runtime.json": { body: { apiBase: "https://api.example" } }, "/tools/studio/access": { body: guest } });
     const setItem = vi.spyOn(Storage.prototype, "setItem");

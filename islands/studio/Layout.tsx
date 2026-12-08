@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 import type { Strings } from "./strings";
 
 /**
@@ -67,11 +67,12 @@ export function Stepper<S extends string>({
   );
 }
 
-export function StepIntro({ title, text, aside }: { title: string; text: string; aside?: ReactNode }) {
+/** `headingRef` lets the studio move focus to the step's heading on a step change. */
+export function StepIntro({ title, text, aside, headingRef }: { title: string; text: string; aside?: ReactNode; headingRef?: Ref<HTMLHeadingElement> }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div className="grid max-w-2xl gap-1">
-        <h2 className="text-xl font-semibold">{title}</h2>
+        <h2 ref={headingRef} tabIndex={-1} className="text-xl font-semibold">{title}</h2>
         <p className="text-sm" style={{ color: "var(--color-muted)" }}>
           {text}
         </p>

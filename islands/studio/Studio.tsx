@@ -44,6 +44,9 @@ export default function Studio({ lang = "de" as Lang }: { lang?: Lang }) {
   const [savedSnapshot, setSavedSnapshot] = useState<string | null>(null);
   const [touched, setTouched] = useState(false);
   const top = useRef<HTMLDivElement | null>(null);
+  const stepHeading = useRef<HTMLHeadingElement | null>(null);
+  /** Set by a step change the visitor made; the first render must not take focus. */
+  const focusStep = useRef(false);
 
   const resolved = useMemo(() => resolveProject(project), [project]);
   // The preview may lag a frame behind fast slider drags; the controls never do.
@@ -79,7 +82,19 @@ export default function Studio({ lang = "de" as Lang }: { lang?: Lang }) {
     dispatch(a);
   };
 
+  /*
+   * A step change replaces the whole view under the Back/Next buttons. Focus
+   * goes to the new step's heading, so keyboard and screen-reader users land
+   * on what changed instead of staying behind on the buttons (WCAG 2.4.3).
+   */
+  useEffect(() => {
+    if (!focusStep.current) return;
+    focusStep.current = false;
+    stepHeading.current?.focus({ preventScroll: true });
+  }, [step]);
+
   const go = (s: Step) => {
+    focusStep.current = true;
     setStep(s);
     if (typeof top.current?.scrollIntoView === "function") top.current.scrollIntoView({ block: "start", behavior: "auto" });
   };
@@ -155,7 +170,7 @@ export default function Studio({ lang = "de" as Lang }: { lang?: Lang }) {
 
       {!access.enabled && <Alert tone="warning">{t.exp.disabled}</Alert>}
 
-      <StepIntro title={introTitle} text={introText} />
+      <StepIntro title={introTitle} text={introText} headingRef={stepHeading} />
 
       {step === "start" && (
         <StartStep
